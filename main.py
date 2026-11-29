@@ -1,4 +1,3 @@
-
 from __future__ import annotations
 
 import argparse
@@ -26,7 +25,7 @@ from src.models import (
 )
 from src.survival_baseline import predict_dropout_probability, train_discrete_time_hazard
 from src.synthetic_data import generate_sample_oulad
-from src.temporal_model import predict_temporal, train_temporal_transformer
+from src.temporal_model import predict_temporal, prepare_temporal_tensor, train_temporal_transformer
 from src.utils import ensure_dir, load_config, set_seed, write_dataframe
 from src.visualization import plot_model_comparison, plot_reliability_diagram, plot_subgroup_gap
 
@@ -130,10 +129,12 @@ def train_temporal(cfg):
 
     for split_name, df in [("valid", valid_df), ("test", test_df)]:
         probs = predict_temporal(model, df)
-        extra = df[["id_student", "gender", "disability", "age_band", "highest_education"]].drop_duplicates()
-        y_true = df.groupby("id_student")["dropout"].first().values
-        ids = extra["id_student"].values
-        pred_df = make_prediction_frame(ids, y_true, probs, extra)
+        # predict_temporal returns one probability per student, in order of first appearance.
+        # Build ids, true labels and demographics in that same order so the rows line up.
+        _, y_true, _ = prepare_temporal_tensor(df, max_weeks=int(df["week"].max()))
+        extra = df[["id_student", "gender", "disability", "age_band", "highest_education"]].drop_duplicates("id_student")
+        ids = df["id_student"].drop_duplicates().values
+        pred_df = make_prediction_frame(ids, y_true.astype(int), probs, extra)
         write_dataframe(pred_df, output_dir / "predictions" / f"temporal_transformer_{split_name}_predictions.csv")
 
 
@@ -147,7 +148,7 @@ def train_survival(cfg):
     joblib.dump(model, output_dir / "models" / "survival_logit.joblib")
 
     for split_name, df in [("valid", valid_df), ("test", test_df)]:
-        pred_df = predict_dropout_probability(model, df)
+        pred_df = predict_dropout_probability(model, df,max_week = cfg["task"]["early_window_weeks"])
         sensitive = df[["id_student", "gender", "disability", "age_band", "highest_education"]].drop_duplicates()
         pred_df = pred_df.merge(sensitive, on="id_student", how="left")
         write_dataframe(pred_df, output_dir / "predictions" / f"survival_logit_{split_name}_predictions.csv")
