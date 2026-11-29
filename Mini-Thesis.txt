@@ -1,0 +1,13 @@
+On the held-out test presentation, transformer achieved an average AU-ROC of 0.82, 0.78 for XGBoost, 0.77 for CatBoost and 0.53
+when the variants of calibration : raw, Isotonic and Platt are applied.
+
+In order for the comparison and evaluation between non-temporals and temporals to be fair,
+I have made the five testing sets have exactly the same students.
+
+All the testing sets now have 9968 rows.
+
+The non-temporal features are splitted in the OULAD based on code presentation.
+
+The testing sets for non-temporals are three different tables because Cat, XG and Logistic has
+predicted different probabilities for same students. This difference in predictions is the very thing
+that is going to be evaluated.
