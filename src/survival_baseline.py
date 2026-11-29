@@ -1,4 +1,3 @@
-
 from __future__ import annotations
 
 import pandas as pd
@@ -31,9 +30,21 @@ def train_discrete_time_hazard(df: pd.DataFrame, C: float = 1.0):
     return pipe
 
 
-def predict_dropout_probability(pipe, df: pd.DataFrame) -> pd.DataFrame:
+def predict_dropout_probability(pipe, df: pd.DataFrame, max_week: int | None = None) -> pd.DataFrame:
+    """Probability that a student drops out, from the weekly hazards.
+
+    With max_week (for example the 4-week early window), every student is scored on the
+    same weeks 1..max_week, and only students still enrolled after max_week are scored.
+    Without it, each student is scored on all of their own weeks. Dropouts have fewer
+    weeks than students who stay, which pushes their score down and inverts the ranking.
+    """
     features = ["week", "week_clicks", "cum_clicks", "gender", "disability", "age_band", "highest_education"]
     temp = df.copy()
+    # The final outcome, taken before any rows are removed.
+    temp["final_event"] = temp.groupby("id_student")["event"].transform("max")
+    if max_week is not None:
+        last_week = temp.groupby("id_student")["week"].transform("max")
+        temp = temp[(last_week > max_week) & (temp["week"] <= max_week)]
     temp["hazard"] = pipe.predict_proba(temp[features])[:, 1]
     out = []
     for sid, sdf in temp.groupby("id_student"):
@@ -42,5 +53,5 @@ def predict_dropout_probability(pipe, df: pd.DataFrame) -> pd.DataFrame:
         for _, row in sdf.iterrows():
             survival *= (1.0 - row["hazard"])
         dropout_prob = 1.0 - survival
-        out.append({"id_student": sid, "y_prob": float(dropout_prob), "y_true": int(sdf["event"].max())})
+        out.append({"id_student": sid, "y_prob": float(dropout_prob), "y_true": int(sdf["final_event"].max())})
     return pd.DataFrame(out)
