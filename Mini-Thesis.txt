@@ -20,3 +20,5 @@ Both 0.54 and 0.999 will be rounded off to 1 in accuracy but in reality, the mod
 Therefore, this limitation of accuracy score is solved by AUROC and Brier score.
 
 AUC-ROC score accepted the y_prob of testing sets.
+
+XGBoost wins among the non-temporals.
