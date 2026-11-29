@@ -11,3 +11,10 @@ The non-temporal features are splitted in the OULAD based on code presentation.
 The testing sets for non-temporals are three different tables because Cat, XG and Logistic has
 predicted different probabilities for same students. This difference in predictions is the very thing
 that is going to be evaluated.
+
+The y_prob will be rounded off to 0/1 and become y_pred which will be evaluated instead of
+the real probabilities given out by the non-temporals as accuracy_score only takes discrete values.
+
+Both 0.54 and 0.999 will be rounded off to 1 in accuracy but in reality, the model who gave
+0.999 is better than the one who gave 0.55.
+Therefore, this limitation of accuracy score is solved by AUROC and Brier score.
