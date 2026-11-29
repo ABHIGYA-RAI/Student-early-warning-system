@@ -18,3 +18,5 @@ the real probabilities given out by the non-temporals as accuracy_score only tak
 Both 0.54 and 0.999 will be rounded off to 1 in accuracy but in reality, the model who gave
 0.999 is better than the one who gave 0.55.
 Therefore, this limitation of accuracy score is solved by AUROC and Brier score.
+
+AUC-ROC score accepted the y_prob of testing sets.
