@@ -28,21 +28,4 @@ All the dedupe, common_id and evaluation is to be done again because survival sc
 The survival_test_set has lesser rows now.
 So, the five test sets now again will have to be de-duplicated and match student_id again.
 
-That was done with the old survival file, which had 9,968 students. After you reran `train_survival` with the fix, the survival test file changed to only the students still enrolled after week 4, so it has fewer. Your earlier `common_ids` is now out of date.
 
-Reload the five CSVs, then redo the dedupe and `intersection()` with the new survival file. A quick check: `len(survival_test)` should now be clearly below 9,968. If the common set still comes out at 9,968, the notebook is holding the old survival table.
-
-Based on the messages you shared, the Survival model (after the fix) uses **only the test students who are still enrolled after week 4** (day 28), using only their data from weeks 1 to 4.
-
-It excludes anyone who already dropped out during weeks 1–4, focusing only on who drops out *later* (~5% of that remaining group).
-
-
-Yes—the `0.34` AUROC (worse than random `0.50`, meaning rankings were inverted or misaligned) was a symptom of how the survival model was scoring/defined, so any comparison against it was invalid.
-
-Here is what **"score everyone on the same 4 weeks and only the students still enrolled after week 4, which is why the survival test set shrank"** means:
-
-* **Same 4 weeks:** Every model only gets to see activity from **weeks 1–4** (up to day 28)—no extra weeks (like weeks 5–10) that only some models have.
-* **Only students still enrolled after week 4:** You exclude students who already dropped out in weeks 1–4. You're only predicting who drops out *after* week 4 among those who survived the first 4 weeks.
-* **Why the survival test set shrank:** Filtering out students who already dropped out by week 4 (and aligning to the valid post-week-4 cohort) removes rows from the survival evaluation set, leaving fewer students in it.
-
-Keep the reload, deduplication, and `intersection()` in one cell so you can rerun it cleanly after retraining without doing it by hand.
