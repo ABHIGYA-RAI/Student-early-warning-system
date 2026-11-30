@@ -27,3 +27,7 @@ All the dedupe, common_id and evaluation is to be done again because survival sc
 
 The survival_test_set has lesser rows now.
 So, the five test sets now again will have to be de-duplicated and match student_id again.
+
+That was done with the old survival file, which had 9,968 students. After you reran `train_survival` with the fix, the survival test file changed to only the students still enrolled after week 4, so it has fewer. Your earlier `common_ids` is now out of date.
+
+Reload the five CSVs, then redo the dedupe and `intersection()` with the new survival file. A quick check: `len(survival_test)` should now be clearly below 9,968. If the common set still comes out at 9,968, the notebook is holding the old survival table.
