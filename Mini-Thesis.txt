@@ -31,3 +31,7 @@ So, the five test sets now again will have to be de-duplicated and match student
 That was done with the old survival file, which had 9,968 students. After you reran `train_survival` with the fix, the survival test file changed to only the students still enrolled after week 4, so it has fewer. Your earlier `common_ids` is now out of date.
 
 Reload the five CSVs, then redo the dedupe and `intersection()` with the new survival file. A quick check: `len(survival_test)` should now be clearly below 9,968. If the common set still comes out at 9,968, the notebook is holding the old survival table.
+
+Based on the messages you shared, the Survival model (after the fix) uses **only the test students who are still enrolled after week 4** (day 28), using only their data from weeks 1 to 4.
+
+It excludes anyone who already dropped out during weeks 1–4, focusing only on who drops out *later* (~5% of that remaining group).
