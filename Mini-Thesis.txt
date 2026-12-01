@@ -30,5 +30,8 @@ So, the five test sets now again will have to be de-duplicated and match student
 
 After re-running train_survival again, the survival_test_set has rows decreased from 9968 to 9104.
 
+early_window_weeks = 4 is used to know out of the students who remained active
+even after 4 weeks, who will withdraw later?
 
+prediction_horizon_weeks should be 4.
 
