@@ -28,4 +28,7 @@ All the dedupe, common_id and evaluation is to be done again because survival sc
 The survival_test_set has lesser rows now.
 So, the five test sets now again will have to be de-duplicated and match student_id again.
 
+After re-running train_survival again, the survival_test_set has rows decreased from 9968 to 9104.
+
+
 
