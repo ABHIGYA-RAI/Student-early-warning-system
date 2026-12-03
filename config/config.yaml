@@ -8,7 +8,7 @@ paths:
 
 task:
   target_label: dropout
-  prediction_horizon_weeks: 4
+  prediction_horizon_weeks: 6
   early_window_weeks: 4
   positive_class_name: withdrawal
   sensitive_attributes:
