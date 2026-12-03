@@ -37,6 +37,7 @@ The train_temporal should have weeks <= early_window_weeks.
 
 Temporal transformer should be set to early_window_weeks.
 This all begin with survival scoring AUC = 0.34.
+Baseline already has XG as the winner.
 
 
 
