@@ -158,6 +158,15 @@ def train_survival(cfg):
         pred_df = pred_df.merge(sensitive, on="id_student", how="left")
         write_dataframe(pred_df, output_dir / "predictions" / f"survival_logit_{split_name}_predictions.csv")
 
+def remove_duplicates(cfg):
+    _,output_dir = _common_paths(cfg)
+    prediction_directory = output_dir/"predictions"
+    machines = ["logistic", "survival_logit","temporal_transformer","catboost","xgboost"]
+    dfs = {
+        m : pd.read_csv(prediction_directory/f"{m}_test_predictions.csv").drop_duplicates("id_student")
+        for m in machines
+    }
+    return dfs
 
 def calibrate(cfg):
     _, output_dir = _common_paths(cfg)
@@ -280,7 +289,7 @@ def smoke(cfg):
 
 def parse_args():
     parser = argparse.ArgumentParser()
-    parser.add_argument("command", choices=["smoke", "prepare", "train_non_temporal", "train_temporal", "train_survival", "calibrate", "evaluate", "report"])
+    parser.add_argument("command", choices=["smoke", "prepare", "train_non_temporal", "train_temporal", "train_survival","remove_duplicates","calibrate", "evaluate", "report"])
     parser.add_argument("--config", default="config/config.yaml")
     return parser.parse_args()
 
@@ -298,9 +307,13 @@ if __name__ == "__main__":
         train_temporal(cfg)
     elif args.command == "train_survival":
         train_survival(cfg)
+    elif args.command == "remove_duplicates":
+        remove_duplicates(cfg)
+
     elif args.command == "calibrate":
         calibrate(cfg)
     elif args.command == "evaluate":
         evaluate(cfg)
     elif args.command == "report":
         report(cfg)
+
