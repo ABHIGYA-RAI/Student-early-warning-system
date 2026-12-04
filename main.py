@@ -120,9 +120,14 @@ def train_non_temporal(cfg):
 
 def train_temporal(cfg):
     _, output_dir = _common_paths(cfg)
+
     train_df = pd.read_csv(output_dir / "features" / "temporal_train.csv")
     valid_df = pd.read_csv(output_dir / "features" / "temporal_valid.csv")
     test_df = pd.read_csv(output_dir / "features" / "temporal_test.csv")
+
+    train_df = train_df[train_df["week"] <= cfg["task"]["early_window_weeks"]].drop_duplicates(subset=["id_student","week"])
+    valid_df = valid_df[valid_df["week"] <= cfg["task"]["early_window_weeks"]].drop_duplicates(subset=["id_student","week"])
+    test_df = test_df[test_df["week"] <= cfg["task"]["early_window_weeks"]].drop_duplicates(subset=["id_student","week"])
 
     model, artifacts, valid_prob = train_temporal_transformer(train_df, valid_df, cfg["models"]["temporal_transformer"], seed=cfg["random_seed"])
     torch.save(model.state_dict(), output_dir / "models" / "temporal_transformer.pt")
@@ -131,7 +136,7 @@ def train_temporal(cfg):
         probs = predict_temporal(model, df)
         # predict_temporal returns one probability per student, in order of first appearance.
         # Build ids, true labels and demographics in that same order so the rows line up.
-        _, y_true, _ = prepare_temporal_tensor(df, max_weeks=int(df["week"].max()))
+        _, y_true, _ = prepare_temporal_tensor(df, max_weeks=cfg["task"]["early_window_weeks"])
         extra = df[["id_student", "gender", "disability", "age_band", "highest_education"]].drop_duplicates("id_student")
         ids = df["id_student"].drop_duplicates().values
         pred_df = make_prediction_frame(ids, y_true.astype(int), probs, extra)
@@ -177,7 +182,7 @@ def calibrate(cfg):
             else:
                 continue
             out = test_df.copy()
-            out["y_prob"] = cal.predict(test_df["y_prob"].values)
+            out["y_prob"] = cal.predict(test_df["y_prob"].values) #y_prob in test sets have the probabilities given out by the models.
             write_dataframe(out, prediction_dir / f"{model_name}_{method}_calibrated_predictions.csv")
 
 
