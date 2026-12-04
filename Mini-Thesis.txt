@@ -38,6 +38,7 @@ The train_temporal should have weeks <= early_window_weeks.
 Temporal transformer should be set to early_window_weeks.
 I don't know how I jumped from survival to Transformer.
 
+train_temporal re-run and filtering by common ID.
 
 
 
