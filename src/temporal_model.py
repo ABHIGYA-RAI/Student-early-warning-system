@@ -58,6 +58,7 @@ def prepare_temporal_tensor(df: pd.DataFrame, max_weeks: int = 10) -> Tuple[np.n
         temp[col] = le.fit_transform(temp[col].astype(str))
         encoders[col] = le
 
+    temp[dyn_num] = temp[dyn_num].fillna(0.0)
     scaler = StandardScaler()
     temp[dyn_num] = scaler.fit_transform(temp[dyn_num])
 
