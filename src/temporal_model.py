@@ -79,9 +79,9 @@ def prepare_temporal_tensor(df: pd.DataFrame, max_weeks: int = 10) -> Tuple[np.n
 
 def train_temporal_transformer(train_df: pd.DataFrame, valid_df: pd.DataFrame, config: dict, seed: int = 42):
     torch.manual_seed(seed)
-    max_weeks = int(train_df["week"].max())
-    X_train, y_train, artifacts = prepare_temporal_tensor(train_df, max_weeks=max_weeks)
-    X_valid, y_valid, _ = prepare_temporal_tensor(valid_df, max_weeks=max_weeks)
+    max_week = int(train_df["week"].max())
+    X_train, y_train, artifacts = prepare_temporal_tensor(train_df, max_weeks=max_week)
+    X_valid, y_valid, _ = prepare_temporal_tensor(valid_df, max_weeks=max_week)
 
     model = TinyTemporalTransformer(
         input_dim=X_train.shape[-1],
@@ -114,8 +114,8 @@ def train_temporal_transformer(train_df: pd.DataFrame, valid_df: pd.DataFrame, c
 
 
 def predict_temporal(model, df: pd.DataFrame) -> np.ndarray:
-    max_weeks = int(df["week"].max())
-    X, y, _ = prepare_temporal_tensor(df, max_weeks=max_weeks)
+    max_week = int(df["week"].max())
+    X, y, _ = prepare_temporal_tensor(df, max_weeks=max_week)
     model.eval()
     with torch.no_grad():
         probs = torch.sigmoid(model(torch.tensor(X))).numpy()
