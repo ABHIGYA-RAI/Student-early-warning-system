@@ -40,6 +40,8 @@ I don't know how I jumped from survival to Transformer.
 
 train_temporal re-run and filtering by common ID.
 
+The 5 tables are now all sorted in the same exact order.
+
 
 
 
