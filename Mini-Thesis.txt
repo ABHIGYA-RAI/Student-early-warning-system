@@ -44,6 +44,13 @@ The 5 tables are now all sorted in the same exact order.
 The test_predictions.csv column y_prob has the probability prediction given out
 by the respective machines.
 
+Machines are trained. Now, they will be given the features that are the four sensitive attributes:
+gender, age band, highest education and disability, and they will give their predictions
+and keep it in the y_prob column. The y_real in the side is for the metrics to
+evaluate how "correct" and closer to actual value the machine is.
+
+
+
 
 
 
