@@ -52,6 +52,13 @@ evaluate how "correct" and closer to actual value the machine is.
 All five tables have the same exact students now.
 This means that all five of them are tested on the same students.
 
+The machines take the following input features and give out the predictions on whether
+a student will drop out or not:
+1. age_band
+2. highest_education
+3. gender
+4. disability
+
 
 
 
