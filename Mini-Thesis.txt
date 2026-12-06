@@ -49,6 +49,9 @@ gender, age band, highest education and disability, and they will give their pre
 and keep it in the y_prob column. The y_real in the side is for the metrics to
 evaluate how "correct" and closer to actual value the machine is.
 
+All five tables have the same exact students now.
+
+
 
 
 
