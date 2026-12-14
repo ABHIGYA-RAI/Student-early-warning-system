@@ -59,7 +59,8 @@ a student will drop out or not:
 3. gender
 4. disability
 
-
+After the duplicated rows have been removed from the five test prediction CSV files,
+all five of the tables have 9054 students.
 
 
 
