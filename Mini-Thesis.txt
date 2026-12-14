@@ -61,6 +61,7 @@ a student will drop out or not:
 
 After the duplicated rows have been removed from the five test prediction CSV files,
 all five of the tables have 9054 students.
+All five test CSV files will share the same students.
 
 
 
