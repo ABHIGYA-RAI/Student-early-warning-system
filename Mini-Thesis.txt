@@ -63,6 +63,9 @@ After the duplicated rows have been removed from the five test prediction CSV fi
 all five of the tables have 9054 students.
 All five test CSV files will share the same students.
 
+y_prob is the actual probability estimates given out by the machines.
+y_pred is the probabilities converted into 0 or 1 for the A,P,R and F1; which is not the true in-depth evaluation of the machines.
+
 
 
 
