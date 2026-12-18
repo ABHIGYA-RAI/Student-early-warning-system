@@ -66,6 +66,7 @@ All five test CSV files will share the same students.
 y_prob is the actual probability estimates given out by the machines.
 y_pred is the probabilities converted into 0 or 1 for the A,P,R and F1; which is not the true in-depth evaluation of the machines.
 
+The y_true in Survival is misaligned with the rest of the four machines.
 
 
 
