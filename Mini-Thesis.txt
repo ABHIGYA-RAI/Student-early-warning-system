@@ -69,7 +69,7 @@ y_pred is the probabilities converted into 0 or 1 for the A,P,R and F1; which is
 The y_true in Survival is misaligned with the rest of the four machines.
 Survival defines dropout differently, probably for only a specific period of time.
 
-
+So, y_true should be made same in all five testing dataframes.
 
 
 
