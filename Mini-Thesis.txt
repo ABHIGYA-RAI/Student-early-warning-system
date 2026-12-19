@@ -71,6 +71,7 @@ Survival defines dropout differently, probably for only a specific period of tim
 
 Since the machines are not measured against the same true labels, any comparison done between them is invalid.
 The y_true mean of survival and transformer is different.
+Until and unless all five of them don't have the same y_true in same order, any comparison done is useless.
 
 
 
