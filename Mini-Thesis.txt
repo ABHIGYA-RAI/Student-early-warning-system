@@ -70,6 +70,7 @@ The y_true in Survival is misaligned with the rest of the four machines.
 Survival defines dropout differently, probably for only a specific period of time.
 
 Since the machines are not measured against the same true labels, any comparison done between them is invalid.
+The y_true mean of survival and transformer is different.
 
 
 
