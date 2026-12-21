@@ -70,6 +70,12 @@ The y_true in Survival is misaligned with the rest of the four machines.
 Survival defines dropout differently, probably for only a specific period of time.
 So, y_true should be made same in all five testing dataframes.
 
+Survival counts only 412 students as withdrawal compared to 1976 students as withdrawal by Cat.
+
+Likely reason of the misalignment of truth labels: Survival only considers a student
+as withdrawal if they leave within the prediction_horizon_weeks.
+
+
 
 
 
