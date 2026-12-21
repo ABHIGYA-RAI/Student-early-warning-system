@@ -75,6 +75,8 @@ Survival counts only 412 students as withdrawal compared to 1976 students as wit
 Likely reason of the misalignment of truth labels: Survival only considers a student
 as withdrawal if they leave within the prediction_horizon_weeks.
 
+Cat probably considers a student as withdrawal if they leave during any point of the
+course.
 
 
 
