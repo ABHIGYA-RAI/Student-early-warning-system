@@ -77,7 +77,16 @@ as withdrawal if they leave within the prediction_horizon_weeks.
 
 Cat probably considers a student as withdrawal if they leave during any point of the
 course.
+**You're right. Survival's definition is already known, and you don't need to dig into Cat's now.** Survival marks a student as a dropout only if they withdrew within the first 6 weeks, and your check confirmed that. The 385 can wait until you write the definition in the thesis.
 
+Here is the shortest path to the five metrics. The reason this is safe is that you now know why the labels differ: it's a definition difference. Predictions can be scored against any fixed label, so you don't need to retrain anything.
+
+1. **Use Cat's `y_true` as the single truth for all five models.** It is the whole-course dropout, which is your thesis question. Do this on the common students only, on both the validation and test tables, because thresholds are chosen on validation.
+2. **Merge on `id_student`.** Take `y_true` from the Cat table and keep each model's own `y_prob`.
+3. **Check that `y_true.mean()` is identical for all five.** If it is, the cohorts are aligned.
+4. **Choose each model's threshold on validation by F1, then recompute the test metrics.** This gives you the final table.
+
+**Caveat for the thesis.** Survival was trained to predict dropout within 6 weeks, but it will now be scored against whole-course dropout. Its numbers are therefore a conservative test of that model. State this when you report its row.
 
 
 
