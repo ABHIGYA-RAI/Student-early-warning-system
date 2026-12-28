@@ -81,6 +81,7 @@ Survival was trained to predict withdrawal within or before 6 weeks but now it w
 predict on whole course.
 
 The previous research papers had proved that T > NT.
+But, the evaluation tables say that XG and Cat in particular at good at ranking withdrawals.
 
 
 
