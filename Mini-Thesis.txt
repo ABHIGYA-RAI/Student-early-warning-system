@@ -80,6 +80,7 @@ course.
 Survival was trained to predict withdrawal within or before 6 weeks but now it will
 predict on whole course.
 
+The previous research papers had proved that T > NT.
 
 
 
