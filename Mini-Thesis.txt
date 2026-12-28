@@ -82,7 +82,7 @@ predict on whole course.
 
 The previous research papers had proved that T > NT.
 But, the evaluation tables say that XG and Cat in particular at good at ranking withdrawals.
-
+Which means that they are better than transformer and survival.
 
 
 
