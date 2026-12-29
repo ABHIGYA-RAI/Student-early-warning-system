@@ -91,7 +91,7 @@ Conclusion. Answer the research question in one sentence, then give three short 
 Final read-through. Check that every number in the text matches the saved table.
 
 Bootstrap code: It re-runs the comparison on 2,000 shuffled/resampled versions of your test set to give you a 95% range for how much better XGBoost is than Survival and Transformer. That tells you if XGBoost's lead is real or just luck.
-
+Save code: It puts your final results table and all five aligned prediction files into a chapter5_final folder so I have a backup for the thesis.
 
 
 
