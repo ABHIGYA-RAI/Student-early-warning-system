@@ -90,6 +90,7 @@ Discussion. Explain why temporal didn't win. The likely reasons are the short 4-
 Conclusion. Answer the research question in one sentence, then give three short takeaways and one idea for future work, such as testing longer windows.
 Final read-through. Check that every number in the text matches the saved table.
 
+Bootstrap code: It re-runs the comparison on 2,000 shuffled/resampled versions of your test set to give you a 95% range for how much better XGBoost is than Survival and Transformer. That tells you if XGBoost's lead is real or just luck.
 
 
 
