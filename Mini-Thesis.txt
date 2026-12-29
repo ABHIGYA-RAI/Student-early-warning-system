@@ -82,7 +82,8 @@ predict on whole course.
 
 Must do
 
-Add the bootstrap confidence interval for the AUC-ROC and PR-AUC differences between the best baseline (XGBoost) and each temporal model. Without it you can't say any gap is real, and your cohort is small.
+Add the bootstrap confidence interval for the AUC-ROC and PR-AUC differences between the best baseline (XGBoost) and each temporal model.
+
 Save the final table and the five prediction files as they are now. Then every number in the thesis can be traced back to the files that produced it.
 
 Results. Give the final table first. Then report each finding as a number, a comparison and how sure you are. The order is ranking (AUC-ROC, PR-AUC), then calibration (Brier and ECE), then fairness gaps. If your thesis promises calibration and fairness, compute them on this same aligned cohort so the numbers match the main table. Mention threshold metrics only briefly and explain why F1 misleads here.
@@ -92,6 +93,12 @@ Final read-through. Check that every number in the text matches the saved table.
 
 Bootstrap code: It re-runs the comparison on 2,000 shuffled/resampled versions of your test set to give you a 95% range for how much better XGBoost is than Survival and Transformer. That tells you if XGBoost's lead is real or just luck.
 Save code: It puts your final results table and all five aligned prediction files into a chapter5_final folder so I have a backup for the thesis.
+
+I think the reason why NT won is because the features being fed are only the four sensitive
+attributes : age_band, gender, highest_education and disability and not student learning
+behaviour features such as exam marks, attendance, assessment scores and login activity
+in online classes, especially as this study is being carried out using OULAD which is literally
+Online university data of the United Kingdom.
 
 
 
