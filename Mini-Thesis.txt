@@ -85,6 +85,10 @@ Must do
 Add the bootstrap confidence interval for the AUC-ROC and PR-AUC differences between the best baseline (XGBoost) and each temporal model. Without it you can't say any gap is real, and your cohort is small.
 Save the final table and the five prediction files as they are now. Then every number in the thesis can be traced back to the files that produced it.
 
+Results. Give the final table first. Then report each finding as a number, a comparison and how sure you are. The order is ranking (AUC-ROC, PR-AUC), then calibration (Brier and ECE), then fairness gaps. If your thesis promises calibration and fairness, compute them on this same aligned cohort so the numbers match the main table. Mention threshold metrics only briefly and explain why F1 misleads here.
+Discussion. Explain why temporal didn't win. The likely reasons are the short 4-week window, the small cohort, Survival being trained on a 6-week label, and the models' small size. Then compare with the literature: those papers mostly used longer windows and weaker comparisons. Finish with the limits (one split, one dataset, students who took several courses).
+Conclusion. Answer the research question in one sentence, then give three short takeaways and one idea for future work, such as testing longer windows.
+Final read-through. Check that every number in the text matches the saved table.
 
 
 
