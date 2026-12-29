@@ -80,6 +80,10 @@ course.
 Survival was trained to predict withdrawal within or before 6 weeks but now it will
 predict on whole course.
 
+Must do
+
+Add the bootstrap confidence interval for the AUC-ROC and PR-AUC differences between the best baseline (XGBoost) and each temporal model. Without it you can't say any gap is real, and your cohort is small.
+Save the final table and the five prediction files as they are now. Then every number in the thesis can be traced back to the files that produced it.
 
 
 
