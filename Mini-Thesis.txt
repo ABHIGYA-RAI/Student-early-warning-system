@@ -91,14 +91,7 @@ Discussion. Explain why temporal didn't win. The likely reasons are the short 4-
 Conclusion. Answer the research question in one sentence, then give three short takeaways and one idea for future work, such as testing longer windows.
 Final read-through. Check that every number in the text matches the saved table.
 
-Bootstrap code: It re-runs the comparison on 2,000 shuffled/resampled versions of your test set to give you a 95% range for how much better XGBoost is than Survival and Transformer. That tells you if XGBoost's lead is real or just luck.
-Save code: It puts your final results table and all five aligned prediction files into a chapter5_final folder so I have a backup for the thesis.
 
-I think the reason why NT won is because the features being fed are only the four sensitive
-attributes : age_band, gender, highest_education and disability and not student learning
-behaviour features such as exam marks, attendance, assessment scores and login activity
-in online classes, especially as this study is being carried out using OULAD which is literally
-Online university data of the United Kingdom.
 
 What I'm saying is limited: with a 4-week window on this cohort, XGBoost ranked students better than the Transformer, and that gap is not luck. A longer window, a bigger Transformer or a different dataset could give a different answer.
 
