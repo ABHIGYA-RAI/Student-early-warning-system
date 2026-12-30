@@ -80,12 +80,6 @@ course.
 Survival was trained to predict withdrawal within or before 6 weeks but now it will
 predict on whole course.
 
-Must do
-
-Add the bootstrap confidence interval for the AUC-ROC and PR-AUC differences between the best baseline (XGBoost) and each temporal model.
-
-Save the final table and the five prediction files as they are now. Then every number in the thesis can be traced back to the files that produced it.
-
 What I'm saying is limited: with a 4-week window on this cohort, XGBoost ranked students better than the Transformer, and that gap is not luck. A longer window, a bigger Transformer or a different dataset could give a different answer.
 
 
