@@ -83,6 +83,8 @@ predict on whole course.
 What I'm saying is limited: with a 4-week window on this cohort, XGBoost ranked students better than the Transformer, and that gap is not luck. A longer window, a bigger Transformer or a different dataset could give a different answer.
 The figures folder has the photos that I have to add in Chapter-5 Results section.
 
+The numeric features have the course workload, engagement with the online platform
+and assessment.
 
 
 
