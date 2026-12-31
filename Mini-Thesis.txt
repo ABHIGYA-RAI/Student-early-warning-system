@@ -81,6 +81,7 @@ Survival was trained to predict withdrawal within or before 6 weeks but now it w
 predict on whole course.
 
 What I'm saying is limited: with a 4-week window on this cohort, XGBoost ranked students better than the Transformer, and that gap is not luck. A longer window, a bigger Transformer or a different dataset could give a different answer.
+The figures folder has the photos that I have to add in Chapter-5 Results section.
 
 
 
