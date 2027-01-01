@@ -9,9 +9,11 @@ from sklearn.preprocessing import OneHotEncoder, StandardScaler
 
 
 def train_discrete_time_hazard(df: pd.DataFrame, C: float = 1.0):
-    features = ["week", "week_clicks", "cum_clicks", "gender", "disability", "age_band", "highest_education"]
+    features = ["week", "week_clicks", "cum_clicks", "gender", "disability", "age_band",
+    "highest_education","week_active_days","week_assessment_score",
+    "week_assessment_submission","week_resources","cum_assessment_submissions"]
     categorical = ["gender", "disability", "age_band", "highest_education"]
-    numeric = ["week", "week_clicks", "cum_clicks"]
+    numeric = ["week", "week_clicks", "cum_clicks","week_active_days","week_assessment_score","week_assessment_submission","week_resources","cum_assessment_submissions"]
 
     prep = ColumnTransformer([
         ("cat", Pipeline([
@@ -38,7 +40,11 @@ def predict_dropout_probability(pipe, df: pd.DataFrame, max_week: int | None = N
     Without it, each student is scored on all of their own weeks. Dropouts have fewer
     weeks than students who stay, which pushes their score down and inverts the ranking.
     """
-    features = ["week", "week_clicks", "cum_clicks", "gender", "disability", "age_band", "highest_education"]
+    features = [
+        "week", "week_clicks","cum_clicks","week_active_days", "week_assessment_score,"
+          "week_assessment_submissions","week_resources","cum_assessment_submissions","gender",
+        "disability", "age_band","highest_education",
+    ]
     temp = df.copy()
     # The final outcome, taken before any rows are removed.
     temp["final_event"] = temp.groupby("id_student")["event"].transform("max")
